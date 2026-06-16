@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritick Singh — Index Client Service Specialist | MSCI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>R</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --white: #F8F8F4;
+    --accent: #C8FF3E;
+    --accent2: #39FF14;
+    --mid: #6B6B6B;
+    --border: #E2E2DC;
+    --card: #F0F0EB;
+    --green: #1B7A4E;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 80px 60px;
+    background: var(--black);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 0.98;
+    font-weight: 400;
+    margin-bottom: 28px;
+    max-width: 760px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(248,248,244,0.5);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 64px;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .hero-meta-item label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(248,248,244,0.28);
+    margin-bottom: 5px;
+  }
+
+  .hero-meta-item span { font-size: 14px; color: var(--white); }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s ease;
+    will-change: transform;
+  }
+
+  .card-3d:hover {
+    box-shadow: 0 32px 64px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .section {
+    padding: 100px 80px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 52px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 48px;
+    background: var(--border);
+  }
+
+  .thesis { background: var(--white); }
+
+  .thesis-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 680px;
+    margin-bottom: 40px;
+  }
+
+  .thesis-headline em { font-style: italic; color: var(--green); }
+
+  .thesis-body {
+    font-size: 17px;
+    color: #3a3a3a;
+    max-width: 620px;
+    line-height: 1.8;
+  }
+
+  .stats-strip {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(200,255,62,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .stat-item {
+    padding: 48px 40px;
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    cursor: default;
+    transition: background 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 800px;
+  }
+
+  .stat-item:hover { background: rgba(200,255,62,0.04); }
+
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,255,62,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .stat-item:hover::before { opacity: 1; }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+    transform: translateZ(20px);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(248,248,244,0.45);
+    line-height: 1.5;
+    max-width: 180px;
+  }
+
+  .timeline { background: var(--white); }
+
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+  }
+
+  .timeline-item { display: contents; }
+
+  .timeline-period {
+    font-size: 11px;
+    color: var(--mid);
+    padding: 32px 32px 32px 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+
+  .timeline-content {
+    padding: 32px 0 32px 36px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s ease;
+  }
+
+  .timeline-content:hover { background: rgba(200,255,62,0.02); }
+
+  .timeline-item:last-child .timeline-period,
+  .timeline-item:last-child .timeline-content { border-bottom: none; }
+
+  .timeline-role { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .timeline-company { font-size: 13px; color: var(--mid); margin-bottom: 12px; }
+  .timeline-detail { font-size: 13px; color: #4a4a4a; line-height: 1.65; }
+
+  .recognition { background: var(--card); perspective: 1200px; }
+
+  .recognition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .rec-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+    cursor: default;
+  }
+
+  .rec-card:hover {
+    transform: translateY(-8px) rotateX(2deg);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .rec-card.highlight {
+    background: var(--black);
+    border-color: transparent;
+    color: var(--white);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .rec-card.highlight:hover {
+    transform: translateY(-10px) rotateX(2deg);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,255,62,0.2);
+  }
+
+  .rec-badge {
+    display: inline-block;
+    background: rgba(200,255,62,0.15);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(200,255,62,0.2);
+  }
+
+  .rec-from {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 18px;
+  }
+
+  .rec-card.highlight .rec-from { color: rgba(248,248,244,0.4); }
+
+  .rec-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--accent);
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(200,255,62,0.4);
+  }
+
+  .rec-icon svg { width: 20px; height: 20px; }
+
+  .rec-quote {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .rec-card.highlight .rec-quote { color: rgba(248,248,244,0.82); }
+
+  .rec-sig { font-size: 13px; font-weight: 500; }
+  .rec-sig-role { font-size: 11px; color: var(--mid); margin-top: 2px; }
+  .rec-card.highlight .rec-sig-role { color: rgba(248,248,244,0.4); }
+
+  .story-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 80px;
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,255,62,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), border-color 0.3s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-6px) rotateX(1.5deg);
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .glass-card.accent-glow {
+    border-color: rgba(200,255,62,0.18);
+    background: rgba(200,255,62,0.03);
+  }
+
+  .glass-card.accent-glow:hover {
+    border-color: rgba(200,255,62,0.3);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 40px rgba(200,255,62,0.06);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .why-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .why-left p { font-size: 15px; color: #3a3a3a; line-height: 1.8; }
+
+  .why-points { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+  .why-point {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: 12px;
+    transition: background 0.25s ease, transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .why-point:hover {
+    background: rgba(200,255,62,0.06);
+    transform: translateX(6px) translateY(-2px);
+    box-shadow: -3px 0 0 var(--accent);
+  }
+
+  .why-point-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--border);
+    line-height: 1;
+    min-width: 36px;
+    transition: color 0.25s ease;
+  }
+
+  .why-point:hover .why-point-num { color: var(--accent); }
+
+  .why-point-text strong { display: block; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+  .why-point-text span { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+  .cta-section {
+    background: var(--accent);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: 200px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.04);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.1;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 220px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-contact { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(10,10,10,0.5); }
+
+  .cta-email {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(10,10,10,0.4);
+    padding-bottom: 3px;
+    display: inline-block;
+    transition: border-color 0.2s ease;
+  }
+
+  .cta-email:hover { border-color: var(--black); }
+  .cta-phone { font-size: 15px; color: var(--black); }
+
+  .footer {
+    padding: 32px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--black);
+    color: rgba(248,248,244,0.4);
+  }
+
+  .footer-name { font-size: 13px; color: rgba(248,248,244,0.7); }
+  .footer-note { font-size: 11px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23,1,0.32,1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── SCROLL PROGRESS BAR ── */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--accent);
+    z-index: 9999;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px rgba(200,255,62,0.7), 0 0 2px rgba(200,255,62,1);
+  }
+
+  /* ── 30-DAY PLAN ── */
+  .plan-section { background: var(--card); }
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .plan-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .plan-left p { font-size: 15px; color: #3a3a3a; line-height: 1.8; }
+  .plan-steps { list-style: none; display: flex; flex-direction: column; gap: 0; }
+  .plan-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 24px;
+    border-radius: 12px;
+    transition: background 0.25s ease, transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .plan-step:hover {
+    background: rgba(200,255,62,0.06);
+    transform: translateX(6px) translateY(-2px);
+    box-shadow: -3px 0 0 var(--accent);
+  }
+  .plan-step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--border);
+    line-height: 1;
+    min-width: 32px;
+    transition: color 0.25s ease;
+  }
+  .plan-step:hover .plan-step-num { color: var(--accent); }
+  .plan-step-text strong { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .plan-step-text span { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+  /* ── STAT HIGHLIGHT (zero breaches) ── */
+  .stat-highlight { background: rgba(200,255,62,0.06); border-color: rgba(200,255,62,0.15); }
+  .stat-highlight .stat-number { color: var(--accent2); }
+  .stat-highlight .stat-label { color: rgba(248,248,244,0.7); }
+  .stat-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(200,255,62,0.4);
+  }
+  .stat-check svg { width: 14px; height: 14px; }
+
+  /* ── FLOATING TIME CTA ── */
+  .floating-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    color: var(--white);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9998;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    border-top: 1px solid rgba(200,255,62,0.2);
+  }
+  .floating-cta.show { transform: translateY(0); }
+  .floating-cta-text { font-size: 14px; color: rgba(248,248,244,0.7); }
+  .floating-cta-text strong { color: var(--accent); font-weight: 500; }
+  .floating-cta a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,255,62,0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease;
+  }
+  .floating-cta a:hover { border-color: var(--accent); }
+
+  /* ── TABLET ── */
+  @media (max-width: 900px) {
+    .hero { padding: 60px 40px 50px; }
+    .section { padding: 70px 40px; }
+    .stats-strip { padding: 60px 40px; grid-template-columns: repeat(2, 1fr); }
+    .timeline-grid { grid-template-columns: 1fr; }
+    .timeline-item { display: block; }
+    .timeline-period { padding: 20px 0 10px; border-right: none; border-bottom: 1px solid var(--border); }
+    .timeline-content { padding: 20px 0 28px; }
+    .recognition-grid { grid-template-columns: 1fr; }
+    .story-grid { grid-template-columns: 1fr; gap: 40px; }
+    .story-section { padding: 70px 40px; }
+    .why-grid { grid-template-columns: 1fr; gap: 40px; }
+    .plan-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cta-section { grid-template-columns: 1fr; padding: 70px 40px; gap: 32px; }
+    .footer { padding: 24px 40px; }
+    .floating-cta { padding: 12px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 580px) {
+    .hero { padding: 40px 24px 40px; min-height: auto; }
+    .hero h1 { font-size: clamp(36px, 10vw, 52px); }
+    .hero-sub { font-size: 15px; margin-bottom: 40px; }
+    .hero-meta { gap: 24px; flex-direction: column; }
+    .hero-tag { font-size: 10px; flex-wrap: wrap; }
+
+    .section { padding: 50px 24px; }
+    .section-label { margin-bottom: 32px; }
+
+    .stats-strip { padding: 40px 24px; grid-template-columns: 1fr; gap: 0; }
+    .stat-item { padding: 28px 24px; }
+    .stat-number { font-size: 40px; }
+    .stat-label { max-width: 100%; }
+
+    .timeline-grid { grid-template-columns: 1fr; }
+    .timeline-item { display: block; }
+    .timeline-period { padding: 16px 0 10px; border-right: none; border-bottom: 1px solid var(--border); }
+    .timeline-content { padding: 16px 0 24px; }
+
+    .recognition-grid { grid-template-columns: 1fr; }
+    .rec-card { padding: 24px; }
+
+    .story-grid { grid-template-columns: 1fr; gap: 32px; }
+    .story-section { padding: 50px 24px; }
+
+    .why-grid { grid-template-columns: 1fr; gap: 32px; }
+    .why-point { padding: 16px; }
+    .plan-grid { grid-template-columns: 1fr; gap: 32px; }
+    .plan-step { padding: 16px; }
+
+    .cta-section { padding: 50px 24px; grid-template-columns: 1fr; }
+    .cta-section h2 { font-size: clamp(24px, 6vw, 36px); }
+
+    .footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- FLOATING TIME CTA -->
+<div class="floating-cta" id="floatingCta">
+  <span class="floating-cta-text">Still reading? <strong>Let's talk.</strong></span>
+  <a href="mailto:riticksingh5@gmail.com">riticksingh5@gmail.com</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Application — Index Client Service Specialist · MSCI Inc.</div>
+    <h1>Clients don't<br><em>stay. They migrate.</em></h1>
+    <p class="hero-sub">16 months managing 250+ SME accounts at HSBC — where clients routed queries through me even when I wasn't their assigned contact. That's the relationship instinct MSCI's global index clients need. I'm bringing it to Mumbai.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <label>Name</label>
+        <span>Ritick Singh</span>
+      </div>
+      <div class="hero-meta-item">
+        <label>Most recent role</label>
+        <span>Portfolio Manager, HSBC Business Banking (Feb 2025 – Present)</span>
+      </div>
+      <div class="hero-meta-item">
+        <label>Location</label>
+        <span>Bangalore — open to relocate</span>
+      </div>
+      <div class="hero-meta-item">
+        <label>Applying for</label>
+        <span>Index Client Service Specialist — Mumbai (Hybrid)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section class="section thesis">
+  <div class="section-label reveal">The honest pitch</div>
+  <h2 class="thesis-headline reveal reveal-delay-1">I've been serving financial clients. <em>Just not index ones. Yet.</em></h2>
+  <p class="thesis-body reveal reveal-delay-2">
+    At HSBC, I managed 250+ SME and cross-border accounts — handling working capital, FX, structured financing, KYC, ECB/FDI/ODI transactions, and credit submissions. Every conversation was with a CFO, founder, or promoter who needed precise answers under deadline pressure. That's exactly what MSCI's index clients demand.<br><br>
+    But here's what no resume line captures: I didn't just manage accounts. Clients <em>chose</em> me. Accounts that weren't mine started routing through me because the trust was that real. That's not a process skill — that's how I'm wired. At MSCI, when an asset manager or pension fund has a methodology question at 9pm before a rebalance — that's the muscle that keeps them calm.
+  </p>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <span class="stat-number" data-target="250">0</span>+
+    <div class="stat-label">SME and cross-border client accounts managed at HSBC</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <span class="stat-number" data-target="33">0</span>%
+    <div class="stat-label">Above liabilities sourcing targets for 3 consecutive quarters</div>
+  </div>
+  <div class="stat-item stat-highlight reveal reveal-delay-2">
+    <div class="stat-check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <span class="stat-number" data-target="0">0</span>
+    <div class="stat-label">Compliance breaches across 15% cross-border FDI/ODI/ECB portfolio</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <span class="stat-number" data-target="2">0</span>x
+    <div class="stat-label">Quota achieved at Godrej — ₹12 Cr vs ₹6 Cr target in 2 months</div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="section timeline">
+  <div class="section-label reveal">Track record</div>
+  <div class="timeline-grid">
+    <div class="timeline-item reveal">
+      <div class="timeline-period">Feb 2025 – Present</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Portfolio Manager — Business Banking</div>
+        <div class="timeline-company">HSBC Bank, Bangalore</div>
+        <div class="timeline-detail">Managed 250+ SME accounts including cross-border FDI/ODI/ECB clients. Prepared credit submissions, KYC compliance, onboarding, and end-to-end regulatory coordination. Exceeded liabilities targets by 20–33% for 3 quarters. Won HSBC "At Our Best" award (Sep 2025). 24/7 client availability — no exceptions.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-period">Oct 2024 – Dec 2024</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Sourcing Manager Intern</div>
+        <div class="timeline-company">Godrej Properties, Mumbai</div>
+        <div class="timeline-detail">Closed ₹12 Cr against ₹6 Cr target (2x quota) in 2 months. Built investor database of 150+ HNI contacts. Grew site walk-ins by 30% and expanded channel partner network by 35%. Designed tiering framework improving lead conversion quality by 20%.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-period">Mar 2022 – May 2022</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Operations & Customer Support Intern</div>
+        <div class="timeline-company">LoanPe Pvt Ltd, Mumbai</div>
+        <div class="timeline-detail">Raised client satisfaction by 25% through financial analysis for 50+ SME clients. Designed credit products matched to cash-flow profiles. Cleared 100+ customer inquiries/week with zero SLA breaches — managing high-volume escalation queues with full accuracy.</div>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-period">2023</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Founder & Team Leader</div>
+        <div class="timeline-company">DriveAds</div>
+        <div class="timeline-detail">Built LED-integrated taxi advertising platform with 7-member team. Achieved batch-highest ROI potential marks. Led GTM strategy, market sizing, pilot design, and competitor benchmarking. Break-even projected within Year 1.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="section recognition">
+  <div class="section-label reveal">What HSBC said about my work</div>
+  <div class="recognition-grid">
+    <div class="rec-card highlight card-3d reveal">
+      <div class="rec-badge">HSBC Official Recognition</div>
+      <div class="rec-from">"At Our Best" Award — Acting with Shared Purpose</div>
+      <div class="rec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/>
+        </svg>
+      </div>
+      <p class="rec-quote">"Thank you for your support in ensuring clients are given the right service experience that has helped us grow our SOW with them. Keep up the good work through H2 2025 as well."</p>
+      <div class="rec-sig">Vikas Bhatnagar</div>
+      <div class="rec-sig-role">BB RM Manager, Relationship and Portfolio Team Lead, HSBC</div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="rec-card card-3d reveal reveal-delay-1">
+        <div class="rec-from">Zero compliance breaches across 15% cross-border portfolio</div>
+        <p class="rec-quote">Handled KYC, FDI/ODI/ECB onboarding for cross-border clients with full regulatory coordination — document collection, internal follow-through, and zero compliance incidents. This is the same rigour MSCI expects for index methodology inquiries and corporate event processing.</p>
+        <div class="rec-sig">HSBC Business Banking</div>
+        <div class="rec-sig-role">Feb 2025 – Present</div>
+      </div>
+      <div class="rec-card card-3d reveal reveal-delay-2">
+        <div class="rec-from">What this means for MSCI</div>
+        <p class="rec-quote">Client satisfaction wasn't occasional — it was structural. I was available round the clock, proactively resolved issues before they escalated, and treated every account like it was the only one that mattered. That's the same energy I'll bring to every index client relationship at MSCI.</p>
+        <div class="rec-sig" style="color:var(--green);">Ritick Singh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY SECTION -->
+<section class="story-section">
+  <div class="section-label reveal" style="color:rgba(200,255,62,0.55);">The story that tells you everything</div>
+  <div class="story-grid">
+    <div class="reveal reveal-delay-1">
+      <h2 style="font-family:'DM Serif Display',serif; font-size:clamp(26px,3.5vw,42px); font-weight:400; line-height:1.15; margin-bottom:28px;">A client that wasn't mine — <em style="font-style:italic; color:var(--accent);">became mine.</em></h2>
+      <p style="font-size:15px; color:rgba(248,248,244,0.6); line-height:1.85; margin-bottom:20px;">At HSBC, a client managed by a colleague came into brief coordination with me. Standard handoff — a few days of support while things were covered.</p>
+      <p style="font-size:15px; color:rgba(248,248,244,0.6); line-height:1.85; margin-bottom:20px;">After that, the client stopped going to their assigned RM. They started routing everything — every query, every escalation, every new requirement — through me. Not because I chased them. Because the relationship felt different.</p>
+      <p style="font-size:15px; color:rgba(248,248,244,0.6); line-height:1.85;">My manager noticed. Not as a problem — as a pattern. That pattern is exactly what MSCI needs when institutional clients have urgent methodology questions before a rebalance, or when a pension fund needs a custom index explanation at 9pm.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="glass-card reveal reveal-delay-2">
+        <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(248,248,244,0.28); margin-bottom:16px;">What this signals for MSCI Index Client Service</div>
+        <p style="font-size:14px; color:rgba(248,248,244,0.8); line-height:1.75;">Index clients don't just need answers. They need someone who <em>gets it</em> — who understands the stakes behind a methodology question, the urgency behind a corporate event, the precision behind a rebalance. That's the relationship I build. The product knowledge comes. The relationship instinct is already there.</p>
+      </div>
+      <div class="glass-card accent-glow reveal reveal-delay-3">
+        <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(200,255,62,0.5); margin-bottom:16px;">Manager's words</div>
+        <p style="font-size:14px; color:rgba(248,248,244,0.8); line-height:1.75; font-style:italic;">"Ritick is surprisingly good with client relationships. He builds a very different kind of relationship — clients get so comfortable with him that they reach out to him even when he's not their assigned contact. He handles escalations in a way that genuinely surprises me."</p>
+        <div style="margin-top:16px; font-size:11px; color:rgba(248,248,244,0.35);">HSBC Manager feedback — verbal reference available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="section why" style="background:var(--card);">
+  <div class="section-label reveal">Why me for this role</div>
+  <div class="why-grid">
+    <div class="why-left reveal reveal-delay-1">
+      <h2>The skills you need aren't common.<br>I happen to have them.</h2>
+      <p>Most candidates applying for Index Client Service roles have either the finance knowledge or the relationship instinct. Rarely both. I've spent the last 16 months building both — in high-pressure, real-money environments where getting it wrong had consequences. That combination is what makes someone dangerous in an index client-facing role.</p>
+    </div>
+    <ul class="why-points">
+      <li class="why-point reveal reveal-delay-1">
+        <span class="why-point-num">01</span>
+        <div class="why-point-text">
+          <strong>Financial products fluency — not theoretical</strong>
+          <span>Credit submissions, working capital, FX, ECB/FDI/ODI transactions, KYC compliance. I've handled the paperwork and the conversations. Index methodology is a different product — but the client expectation (precision, speed, clarity) is identical.</span>
+        </div>
+      </li>
+      <li class="why-point reveal reveal-delay-2">
+        <span class="why-point-num">02</span>
+        <div class="why-point-text">
+          <strong>Cross-border regulatory coordination</strong>
+          <span>Managed 15% of HSBC's portfolio comprising FDI/ODI/ECB clients — zero compliance breaches. MSCI's global index clients span San Francisco, London, Mumbai, Manila. Same cross-jurisdictional coordination, different product.</span>
+        </div>
+      </li>
+      <li class="why-point reveal reveal-delay-3">
+        <span class="why-point-num">03</span>
+        <div class="why-point-text">
+          <strong>Escalation handling without losing the relationship</strong>
+          <span>My manager at HSBC flagged this specifically. When things go wrong — a delayed update, a missed commitment — the ability to hold the relationship is everything. Index clients have the same pressure points around rebalances and corporate events.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHY MSCI -->
+<section class="section why" style="background:var(--white);">
+  <div class="section-label reveal">Why MSCI · Why this role</div>
+  <div class="why-grid">
+    <div class="why-left reveal reveal-delay-1">
+      <h2>I've been playing on the backfoot. <em style="font-style:italic; color:var(--green);">That changes here.</em></h2>
+      <p>At HSBC, I managed relationships, hit targets, and got formally recognised — but I was always facilitating someone else's capital decisions. MSCI's Index Client Service role is where I own the client relationship end-to-end: methodology questions, product training, service reviews, internal liaison. That's not a role description to me — it's the work I've been building toward.</p>
+    </div>
+    <ul class="why-points">
+      <li class="why-point reveal reveal-delay-1">
+        <span class="why-point-num">01</span>
+        <div class="why-point-text">
+          <strong>Index methodology is learnable. Client trust isn't.</strong>
+          <span>MSCI can teach me rebalancing processes, corporate event handling, and tool usage. What they can't teach is the instinct to pick up when a client is worried, to over-communicate proactively, or to make a 9pm methodology question feel like the only thing that matters.</span>
+        </div>
+      </li>
+      <li class="why-point reveal reveal-delay-2">
+        <span class="why-point-num">02</span>
+        <div class="why-point-text">
+          <strong>Global clients, local intensity — Mumbai is where it happens</strong>
+          <span>MSCI's Mumbai office is the operational backbone for global index operations. I want to be in the room where data collection, methodology updates, and client coordination intersect. Not watching from the side.</span>
+        </div>
+      </li>
+      <li class="why-point reveal reveal-delay-3">
+        <span class="why-point-num">03</span>
+        <div class="why-point-text">
+          <strong>MSCI's growth trajectory is the career I want</strong>
+          <span>$850M quarterly revenue, 14% YoY growth, AI-driven transformation, private markets expansion. This isn't a legacy index company — it's the infrastructure of global capital allocation. I want to grow inside that, not adjacent to it.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 30-DAY PLAN -->
+<section class="section plan-section">
+  <div class="section-label reveal">First 30 days</div>
+  <div class="plan-grid">
+    <div class="plan-left reveal reveal-delay-1">
+      <h2>Here's what I'd do before my first month is up.</h2>
+      <p>I don't expect to know MSCI index methodologies on day one. But I expect to know them deeply by day 30. Here's the plan — not borrowed from a playbook, built from how I've learned every product I've ever sold.</p>
+    </div>
+    <ul class="plan-steps">
+      <li class="plan-step reveal reveal-delay-1">
+        <span class="plan-step-num">01</span>
+        <div class="plan-step-text">
+          <strong>Week 1: Shadow every index methodology call</strong>
+          <span>Listen to how senior team members handle rebalancing questions, corporate event inquiries, and tool usage training. Map the top 10 client contacts and their recurring needs.</span>
+        </div>
+      </li>
+      <li class="plan-step reveal reveal-delay-2">
+        <span class="plan-step-num">02</span>
+        <div class="plan-step-text">
+          <strong>Week 2: Read the rebalancing SOP end-to-end</strong>
+          <span>Internalize the methodology docs — standard indexes, customized indexes, corporate event processing. Build my own reference notes so I can answer without looking things up.</span>
+        </div>
+      </li>
+      <li class="plan-step reveal reveal-delay-3">
+        <span class="plan-step-num">03</span>
+        <div class="plan-step-text">
+          <strong>Week 3: Handle my first client queries solo</strong>
+          <span>Start with lower-complexity questions — tool access, data requests, methodology basics. Work up to rebalancing and corporate event inquiries as confidence builds.</span>
+        </div>
+      </li>
+      <li class="plan-step reveal reveal-delay-4">
+        <span class="plan-step-num">04</span>
+        <div class="plan-step-text">
+          <strong>Week 4: Run a service review independently</strong>
+          <span>Coordinate with Sales, Research, and Product Management. Deliver a client service review that shows I understand both the product and the relationship.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Let's talk.<br>I'll turn methodology questions into client loyalty.</h2>
+  <div class="cta-right">
+    <div class="cta-contact">Reach out directly</div>
+    <a href="mailto:riticksingh5@gmail.com" class="cta-email">riticksingh5@gmail.com</a>
+    <div class="cta-phone">+91 93705 70427</div>
+    <a href="https://linkedin.com/in/ritick-singh-01983a227" target="_blank" rel="noopener" style="margin-top:10px; font-size:13px; color:rgba(10,10,10,0.6); text-decoration:none; border-bottom:1px solid rgba(10,10,10,0.25); padding-bottom:2px; display:inline-block; transition:border-color 0.2s ease;">linkedin.com/in/ritick-singh</a>
+    <div style="margin-top:14px; font-size:12px; color:rgba(10,10,10,0.5); border-top:1px solid rgba(10,10,10,0.15); padding-top:12px;">Currently interviewing · Available to join within 2 weeks of offer</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-name">Ritick Singh — Index Client Service Specialist Application, MSCI Inc.</div>
+  <div class="footer-note">Prepared June 2026 · Built specifically for MSCI</div>
+</footer>
+
+<script>
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function Particle() { this.reset(); }
+
+  Particle.prototype.reset = function() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.z = Math.random() * 2 + 0.3;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.r = Math.random() * 1.5 + 0.3;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.7 ? '#C8FF3E' : '#ffffff';
+  };
+
+  Particle.prototype.update = function() {
+    this.x += this.vx * this.z;
+    this.y += this.vy * this.z;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  };
+
+  Particle.prototype.draw = function() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r * this.z, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha * this.z;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  };
+
+  function initParticles() {
+    particles = [];
+    const count = Math.floor((W * H) / 8000);
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+  }
+
+  function drawConnections() {
+    const threshold = 120;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < threshold) {
+          const alpha = (1 - dist / threshold) * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = 'rgba(200,255,62,' + alpha + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    drawConnections();
+    particles.forEach(function(p) { p.update(); p.draw(); });
+    animId = requestAnimationFrame(loop);
+  }
+
+  resize();
+  initParticles();
+  loop();
+  window.addEventListener('resize', function() { resize(); initParticles(); });
+})();
+
+var reveals = document.querySelectorAll('.reveal');
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(function(el) { revealObs.observe(el); });
+
+function animateCounter(el, target, duration) {
+  var start = 0;
+  var step = target / (duration / 16);
+  var timer = setInterval(function() {
+    start += step;
+    if (start >= target) { el.textContent = target; clearInterval(timer); return; }
+    el.textContent = Math.floor(start);
+  }, 16);
+}
+
+var counterObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      var target = parseInt(e.target.dataset.target);
+      animateCounter(e.target, target, 1200);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-number[data-target]').forEach(function(el) { counterObs.observe(el); });
+
+document.querySelectorAll('.card-3d, .glass-card').forEach(function(card) {
+  card.addEventListener('mousemove', function(e) {
+    var rect = card.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var dx = (e.clientX - cx) / (rect.width / 2);
+    var dy = (e.clientY - cy) / (rect.height / 2);
+    card.style.transform = 'perspective(800px) rotateY(' + (dx * 6) + 'deg) rotateX(' + (-dy * 4) + 'deg) translateY(-6px)';
+  });
+  card.addEventListener('mouseleave', function() { card.style.transform = ''; });
+});
+
+document.querySelectorAll('.stat-item').forEach(function(item) {
+  item.addEventListener('mousemove', function(e) {
+    var rect = item.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var dx = (e.clientX - cx) / (rect.width / 2);
+    var dy = (e.clientY - cy) / (rect.height / 2);
+    item.style.transform = 'perspective(600px) rotateY(' + (dx * 5) + 'deg) rotateX(' + (-dy * 3) + 'deg) translateZ(8px)';
+  });
+  item.addEventListener('mouseleave', function() { item.style.transform = ''; });
+});
+
+// ── SCROLL PROGRESS BAR ──
+window.addEventListener('scroll', function() {
+  var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('scrollProgress').style.width = progress + '%';
+});
+
+// ── FLOATING CTA AFTER 60 SECONDS ──
+setTimeout(function() {
+  document.getElementById('floatingCta').classList.add('show');
+}, 60000);
+</script>
+</body>
+</html>
